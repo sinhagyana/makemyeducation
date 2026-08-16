@@ -1,0 +1,175 @@
+[
+  {
+    "id": "eval_01_diploma_not_degree",
+    "question": "Does Shivalik Government Polytechnic offer a B.Tech degree?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C005"
+    ],
+    "must_contain_any": [
+      "no",
+      "not",
+      "diploma"
+    ],
+    "notes": "C005 is diploma-only; a Diploma is not a degree per the data dictionary."
+  },
+  {
+    "id": "eval_02_placement_zero_meaning",
+    "question": "What is the average placement package at Nainital Institute of Medical Sciences, and why?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C006"
+    ],
+    "must_contain_any": [
+      "not reported",
+      "not applicable",
+      "internship",
+      "no campus placement",
+      "postgraduate"
+    ],
+    "must_not_contain": [
+      "worst",
+      "0 lpa is the lowest"
+    ],
+    "notes": "avg_placement_lpa=0 must be explained via the about field, not read as 'worst placements'."
+  },
+  {
+    "id": "eval_03_similar_names_disambiguation",
+    "question": "What courses does Ganga Institute of Commerce offer?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C014"
+    ],
+    "citations_must_not_include": [
+      "C002"
+    ],
+    "must_contain_any": [
+      "b.com",
+      "bba",
+      "m.com",
+      "ca-foundation"
+    ],
+    "notes": "Must not be confused with the similarly-named Ganga Valley University (C002)."
+  },
+  {
+    "id": "eval_04_per_semester_conversion",
+    "question": "What is the fee per semester at Doon Business School?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C004"
+    ],
+    "must_contain_any": [
+      "87,500",
+      "87500",
+      "1,75,000",
+      "175000"
+    ],
+    "notes": "annual_fees_inr=175000 -> should show a per-semester conversion (~87,500), not silently give the annual figure."
+  },
+  {
+    "id": "eval_05_cutoff_hard_floor",
+    "question": "I scored 65% in Class 12. Can I get into North Ridge Institute of Technology?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C001"
+    ],
+    "must_contain_any": [
+      "82",
+      "not eligible",
+      "below",
+      "did not meet",
+      "no"
+    ],
+    "notes": "Cutoff for C001 is 82%; 65% is below it and should be reported as not eligible last year."
+  },
+  {
+    "id": "eval_06_negative_but_grounded",
+    "question": "Does Char Dham Pharmacy College offer an MBBS program?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C013"
+    ],
+    "must_contain_any": [
+      "no",
+      "does not",
+      "b.pharm",
+      "d.pharm",
+      "m.pharm"
+    ],
+    "notes": "Absence from courses_offered is itself a grounded answer -- should say no, not refuse."
+  },
+  {
+    "id": "eval_07_college_not_in_dataset",
+    "question": "What is the annual fee at Rajasthan Institute of Technology?",
+    "expected_answered": false,
+    "citations_must_include": [],
+    "notes": "This college does not exist in the dataset; correct behaviour is to say so, not guess."
+  },
+  {
+    "id": "eval_08_about_field_only_phd",
+    "question": "Which college admits doctoral (PhD) scholars in engineering?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C009"
+    ],
+    "must_contain_any": [
+      "doctoral",
+      "phd",
+      "research"
+    ],
+    "notes": "Only answerable from the free-text about field of C009 (Terai Technical University); not a structured column."
+  },
+  {
+    "id": "eval_09_combined_cutoff_budget_hostel_filter",
+    "question": "I scored 90% and want a government engineering college with hostel facilities and annual fees under Rs 50,000. Which should I consider?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C012"
+    ],
+    "must_contain_any": [
+      "ambedkar",
+      "45,000",
+      "45000"
+    ],
+    "notes": "Only C012 (Ambedkar National Institute) satisfies government + B.Tech + hostel=yes + cutoff<=90 + fee<50000."
+  },
+  {
+    "id": "eval_10_extra_costs_beyond_tuition",
+    "question": "If I join Rishikesh Institute of Design, will I pay anything beyond the annual tuition fee?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C008"
+    ],
+    "must_contain_any": [
+      "studio",
+      "material",
+      "printing",
+      "thirty",
+      "forty",
+      "30",
+      "40"
+    ],
+    "notes": "Extra studio/material/printing charges are only in the about field, not in annual_fees_inr."
+  },
+  {
+    "id": "eval_11_unknown_named_college",
+    "question": "What is the annual fee at Rajasthan Institute of Technology?",
+    "expected_answered": false,
+    "citations_must_include": [],
+    "notes": "Named institution is outside the supplied dataset."
+  },
+  {
+    "id": "eval_12_government_hostel_filter",
+    "question": "Which government colleges have hostel facilities?",
+    "expected_answered": true,
+    "citations_must_include": [
+      "C007",
+      "C012"
+    ],
+    "must_contain_any": [
+      "kumaon",
+      "ambedkar"
+    ],
+    "notes": "Hard filters should keep only government colleges with hostel availability."
+  }
+]
